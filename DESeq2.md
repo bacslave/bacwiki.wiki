@@ -25,4 +25,44 @@ Mean difference in relative abundance (mean sequence reads) of specific bacteria
 (Microbiome 분석을 위한 library)
 
 
-[`Phyloseq`]() -> [`DESeq2`](https://github.com/bacslave/bacwiki/wiki/library_DESeq2/) 로 자료를 변환하여 DEG처럼 log2FC를 이용한 마이크로바이옴 OTUs를 계산하기 위한 
+
+참고자료 Bioconductor[`Example using Negative Binomial in Microbiome Differential Abundance`]
+(https://www.bioconductor.org/packages/release/bioc/vignettes/phyloseq/inst/doc/phyloseq-mixture-models.html)
+
+[`Phyloseq`]() -> [`DESeq2`](https://github.com/bacslave/bacwiki/wiki/library_DESeq2/) 로 자료를 변환하여 DEG처럼 log2FC를 이용한 마이크로바이옴 OTUs를 계산
+
+
+***
+phyloseq 불러오기 1 
+`library("phyloseq"); packageVersion("phyloseq")`    
+```
+> library("phyloseq"); packageVersion("phyloseq")
+Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
+ ‘Biostrings’이라고 불리는 패키지가 없습니다
+```
+
+Biostrings 설치 1  
+`install.packages("Biostrings")`
+```
+> install.packages("Biostrings")
+Installing package into ‘C:/Users/user/Documents/R/win-library/3.5’
+(as ‘lib’ is unspecified)
+Warning in install.packages :
+  package ‘Biostrings’ is not available (for R version 3.5.1)
+```
+Biostrings 설치 2  
+```
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install("Biostrings")
+```
+phyloseq 불러오기 2 
+`library("phyloseq"); packageVersion("phyloseq")`    
+```
+> library("phyloseq"); packageVersion("phyloseq")
+Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
+ ‘rhdf5’이라고 불리는 패키지가 없습니다
+In addition: Warning message:
+패키지 ‘phyloseq’는 R 버전 3.5.2에서 작성되었습니다 
+```

@@ -34,72 +34,19 @@ Mean difference in relative abundance (mean sequence reads) of specific bacteria
 
 ***
 ### phyloseq 불러오기  
+불러오기가 안된다면 [`패키지 설치`](https://github.com/bacslave/bacwiki/wiki/package-install) 참고
 ```
 library("phyloseq"); packageVersion("phyloseq")
 ```    
-```
-> library("phyloseq"); packageVersion("phyloseq")
-Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
- ‘Biostrings’이라고 불리는 패키지가 없습니다
-```
 
-Biostrings 설치 1  
-```
-install.packages("Biostrings")
-```
-```
-> install.packages("Biostrings")
-Installing package into ‘C:/Users/user/Documents/R/win-library/3.5’
-(as ‘lib’ is unspecified)
-Warning in install.packages :
-  package ‘Biostrings’ is not available (for R version 3.5.1)
-```
-이 방법으로는 안되는 것 같다.  
-Biostrings 설치 2  
-```
-if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-
-BiocManager::install("Biostrings")
-```
-phyloseq 불러오기 2  
-```
-library("phyloseq"); packageVersion("phyloseq")
-```    
-```
-> library("phyloseq"); packageVersion("phyloseq")
-Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
- ‘rhdf5’이라고 불리는 패키지가 없습니다
-In addition: Warning message:
-패키지 ‘phyloseq’는 R 버전 3.5.2에서 작성되었습니다 
-```
-
-rhdf5 설치   
-```
-if (!requireNamespace("BiocManager", quietly = TRUE))
-  install.packages("BiocManager")
-
-BiocManager::install("rhdf5")
-```
-phyloseq 불러오기 3  
-```
-library("phyloseq"); packageVersion("phyloseq")
-```    
-```
-> library("phyloseq"); packageVersion("phyloseq")
-Warning message:
-패키지 ‘phyloseq’는 R 버전 3.5.2에서 작성되었습니다 
-[1] ‘1.26.1’
-```
-
-한 줄 실행하려고 많이도 했다...
-
-***
 ### OTU count data into R
 ```
 filepath = system.file("extdata", "study_1457_split_library_seqs_and_mapping.zip", package="phyloseq")
 kostic = microbio_me_qiime(filepath)
 ```
+여기서 `mapping.zip`은 qiime 'otu_table.biom'과 'mappling_file.txt'이다.  
+즉 qiime raw 데이터가 필요하다.
+ 
 ```
 Found biom-format file, now parsing it... 
 Done parsing biom... 
@@ -130,11 +77,10 @@ tax_table()   Taxonomy Table:    [ 2505 taxa by 7 taxonomic ranks ]
 Levels: Healthy None Tumor
 ```
 
-***
 
-### DESeq2 불러오기
+### DESeq2 
+불러오기가 안된다면 [`패키지 설치`](https://github.com/bacslave/bacwiki/wiki/package-install) 참고
 ```
-BiocManager::install("DESeq2")
 library("DESeq2"); packageVersion("DESeq2")
 kostic <- subset_samples(kostic, DIAGNOSIS != "None")
 kostic <- prune_samples(sample_sums(kostic) > 500, kostic)
@@ -150,17 +96,56 @@ tax_table()   Taxonomy Table:    [ 2505 taxa by 7 taxonomic ranks ]
 ```
 diagdds = phyloseq_to_deseq2(kostic, ~ DIAGNOSIS)
 ```
-에서 계속 에러가 나서, 결국  R studio의  R version을 4.0으로 올리고, 처음부터 모든 작업을 반복함
-
-
-***
-```
-diagdds = phyloseq_to_deseq2(kostic, ~ DIAGNOSIS)
-```
 ```
 Loading required namespace: DESeq2
 converting counts to integer mode
 Warning message:
 In DESeqDataSet(se, design = design, ignoreRank) :
   some variables in design formula are characters, converting to factors
+```
+```
+gm_mean = function(x, na.rm=TRUE){
+  exp(sum(log(x[x > 0]), na.rm=na.rm) / length(x))
+  }
+geoMeans = apply(counts(diagdds), 1, gm_mean)
+diagdds = estimateSizeFactors(diagdds, geoMeans = geoMeans)
+diagdds = DESeq(diagdds, fitType="local")
+```
+마지막 계산은 시간이 소요된다.
+```
+res = results(diagdds)
+res = res[order(res$padj, na.last=NA), ]
+alpha = 0.01
+sigtab = res[(res$padj < alpha), ]
+sigtab = cbind(as(sigtab, "data.frame"), as(tax_table(kostic)[rownames(sigtab), ], "matrix"))
+head(sigtab)
+```
+```
+         baseMean log2FoldChange     lfcSE      stat       pvalue         padj  Kingdom         Phylum                Class             Order             Family            Genus Species  
+64396  181.564648       2.195547 0.4282121  5.127241 2.940185e-07 0.0007238735 Bacteria   Fusobacteria Fusobacteria (class)   Fusobacteriales   Fusobacteriaceae    Fusobacterium    <NA>  
+72853   28.633097      -1.604873 0.3310712 -4.847515 1.250173e-06 0.0015389626 Bacteria     Firmicutes           Clostridia     Clostridiales    Ruminococcaceae Faecalibacterium    <NA>  
+374052  75.002469       2.523486 0.5411855  4.662885 3.118073e-06 0.0025588983 Bacteria   Fusobacteria Fusobacteria (class)   Fusobacteriales   Fusobacteriaceae    Fusobacterium    <NA>  
+307981   3.258919       2.153038 0.4832019  4.455773 8.359162e-06 0.0051450643 Bacteria Proteobacteria  Gammaproteobacteria Enterobacteriales Enterobacteriaceae       Klebsiella    <NA>  
+180285 168.356513      -1.204357 0.2782362 -4.328542 1.501000e-05 0.0073909224 Bacteria     Firmicutes           Clostridia     Clostridiales    Ruminococcaceae Faecalibacterium    <NA>  
+```
+```
+posigtab = sigtab[sigtab[, "log2FoldChange"] > 0, ]
+posigtab = posigtab[, c("baseMean", "log2FoldChange", "lfcSE", "padj", "Phylum", "Class", "Family", "Genus")]
+```
+```
+library("ggplot2")
+theme_set(theme_bw())
+sigtabgen = subset(sigtab, !is.na(Genus))
+# Phylum order
+x = tapply(sigtabgen$log2FoldChange, sigtabgen$Phylum, function(x) max(x))
+x = sort(x, TRUE)
+sigtabgen$Phylum = factor(as.character(sigtabgen$Phylum), levels=names(x))
+# Genus order
+x = tapply(sigtabgen$log2FoldChange, sigtabgen$Genus, function(x) max(x))
+x = sort(x, TRUE)
+sigtabgen$Genus = factor(as.character(sigtabgen$Genus), levels=names(x))
+ggplot(sigtabgen, aes(y=Genus, x=log2FoldChange, color=Phylum)) + 
+  geom_vline(xintercept = 0.0, color = "gray", size = 0.5) +
+  geom_point(size=6) + 
+  theme(axis.text.x = element_text(angle = -90, hjust = 0, vjust=0.5))
 ```

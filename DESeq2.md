@@ -110,3 +110,29 @@ Successfully merged, phyloseq-class created.
 Warning message:
 In microbio_me_qiime(filepath) : NAs introduced by coercion
 ```
+```
+kostic
+```
+```
+> kostic
+phyloseq-class experiment-level object
+otu_table()   OTU Table:         [ 2505 taxa and 190 samples ]
+```
+```
+head(sample_data(kostic)$DIAGNOSIS, 10)
+sample_data() Sample Data:       [ 190 samples by 71 sample variables ]
+tax_table()   Taxonomy Table:    [ 2505 taxa by 7 taxonomic ranks ]
+```
+```
+> head(sample_data(kostic)$DIAGNOSIS, 10)
+ [1] Healthy Tumor   Tumor   Healthy Healthy Healthy Tumor  
+ [8] Healthy Healthy Healthy
+Levels: Healthy None Tumor
+```
+```
+
+***
+### DESeq2 불러오기
+```
+library("DESeq2"); packageVersion("DESeq2")
+```

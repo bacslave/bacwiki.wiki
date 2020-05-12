@@ -4,7 +4,8 @@
 
 그러나 도대체가 이해가 되지 않으니 삽질을 기록해보려한다.
 
-sidebar 사이드바 정리하기
+
+### 1. sidebar 사이드바 정리하기
 
 ` * [Home](https://github.com/bacslave/bacwiki/wiki/Home)
 `

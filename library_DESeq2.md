@@ -18,9 +18,11 @@ Mean difference in relative abundance (mean sequence reads) of specific bacteria
 
 ***
 
-[`DESeq2`](), Differential gene expression analysis based on the negative binomial distribution (RNA-Seq 데이터에서 DEG를 계산하기 위한 library)
+[`DESeq2`](https://github.com/bacslave/bacwiki/wiki/library_DESeq2/), Differential gene expression analysis based on the negative binomial distribution  
+(RNA-Seq 데이터에서 DEG를 계산하기 위한 library)
 
-**Phyloseq**, Explore microbiome profiles using R (Microbiome 분석을 위한 library)
+[`Phyloseq`](), Explore microbiome profiles using R  
+(Microbiome 분석을 위한 library)
 
 
-**Phyloseq** -> **DESeq2** 로 자료를 변환하여 DEG처럼 log2FC를 이용한 마이크로바이옴 OTUs를 계산하기 위한 
+[`Phyloseq`]() -> [`DESeq2`](https://github.com/bacslave/bacwiki/wiki/library_DESeq2/) 로 자료를 변환하여 DEG처럼 log2FC를 이용한 마이크로바이옴 OTUs를 계산하기 위한 

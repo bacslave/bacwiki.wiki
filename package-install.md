@@ -20,14 +20,16 @@ Installing package into ‘C:/Users/user/Documents/R/win-library/3.5’
 Warning in install.packages :
   package ‘Biostrings’ is not available (for R version 3.5.1)
 ```
-계속 끝 없는 꼬리물기인 경우에는 
+설치를 해도 R 버젼이 안 맞는다고 하거나,
 ```
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 
 BiocManager::install("Biostrings")
 ```
-BiocManager를 이용하거나,
+BiocManager를 이용해도 계속 무한 install loop에 빠질 수 있다.
+
+
 
 설치된 R version에서 안된다고 하면 최신 version을 다운받고
 

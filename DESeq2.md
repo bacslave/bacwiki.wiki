@@ -33,8 +33,10 @@ Mean difference in relative abundance (mean sequence reads) of specific bacteria
 
 
 ***
-phyloseq 불러오기 1 
-`library("phyloseq"); packageVersion("phyloseq")`    
+### phyloseq 불러오기  
+```
+library("phyloseq"); packageVersion("phyloseq")
+```    
 ```
 > library("phyloseq"); packageVersion("phyloseq")
 Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
@@ -42,7 +44,9 @@ Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <-
 ```
 
 Biostrings 설치 1  
-`install.packages("Biostrings")`
+```
+install.packages("Biostrings")
+```
 ```
 > install.packages("Biostrings")
 Installing package into ‘C:/Users/user/Documents/R/win-library/3.5’
@@ -50,6 +54,7 @@ Installing package into ‘C:/Users/user/Documents/R/win-library/3.5’
 Warning in install.packages :
   package ‘Biostrings’ is not available (for R version 3.5.1)
 ```
+이 방법으로는 안되는 것 같다.  
 Biostrings 설치 2  
 ```
 if (!requireNamespace("BiocManager", quietly = TRUE))
@@ -58,7 +63,9 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
 BiocManager::install("Biostrings")
 ```
 phyloseq 불러오기 2  
-`library("phyloseq"); packageVersion("phyloseq")`    
+```
+library("phyloseq"); packageVersion("phyloseq")
+```    
 ```
 > library("phyloseq"); packageVersion("phyloseq")
 Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
@@ -75,7 +82,9 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
 BiocManager::install("rhdf5")
 ```
 phyloseq 불러오기 3  
-`library("phyloseq"); packageVersion("phyloseq")`    
+```
+library("phyloseq"); packageVersion("phyloseq")
+```    
 ```
 > library("phyloseq"); packageVersion("phyloseq")
 Warning message:
@@ -83,3 +92,21 @@ Warning message:
 [1] ‘1.26.1’
 ```
 
+한 줄 실행하려고 많이도 했다...
+
+***
+### OTU count data into R
+```
+filepath = system.file("extdata", "study_1457_split_library_seqs_and_mapping.zip", package="phyloseq")
+kostic = microbio_me_qiime(filepath)
+```
+```
+Found biom-format file, now parsing it... 
+Done parsing biom... 
+Importing Sample Metdadata from mapping file...
+Merging the imported objects... 
+Successfully merged, phyloseq-class created. 
+ Returning... 
+Warning message:
+In microbio_me_qiime(filepath) : NAs introduced by coercion
+```

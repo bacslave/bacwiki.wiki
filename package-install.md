@@ -31,9 +31,7 @@ BiocManager를 이용해도 계속 무한 install loop에 빠질 수 있다.
 
 
 
-설치된 R version에서 안된다고 하면 최신 version을 다운받고
-
-Rstudion의 > Tool > Global options > General > R version 에서 최신 version으로 설정하고
-
-Rstudion off/on을 해준다.
-
+설치된 R version에서 안된다고 하면 최신 version을 다운받고  
+Rstudion의 > Tool > Global options > General > R version 에서 최신 version으로 설정하고  
+Rstudion off/on을 해준다.  
+그냥 새롭게 새로운 마음으로 시작하는 것도 나쁘지 않다.

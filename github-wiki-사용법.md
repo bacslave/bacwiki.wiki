@@ -1,11 +1,9 @@
-https://gist.github.com/ninanung
-<http://whatthell.com>
-[링크에 사용할 이름](URL)  
+2020.05.12
 
-![텍스트](이미지파일경로.jpg)
-![텍스트](이미지파일URL)
+코드를 정리하다가 도대체가 정리가 안되서 github 위키를 만들었다.
 
-![텍스트](이미지파일경로.jpg “이미지이름”) 
-![텍스트](이미지파일URL “이미지이름”)
+그러나 도대체가 이해가 되지 않으니 삽질을 기록해보려한다.
 
-[![텍스트](http://cfile24.uf.tistory.com/image/2444873B57E257821FA2AE)](https://unity3d.com/kr)
+sidebar 사이드바 정리하기
+
+참고: (https://github.com/adriantanasa/github-wiki-sidebar/wiki)

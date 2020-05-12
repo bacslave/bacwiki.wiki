@@ -6,4 +6,7 @@
 
 sidebar 사이드바 정리하기
 
+` * [Home](https://github.com/bacslave/bacwiki/wiki/Home)
+`
+
 참고: (https://github.com/adriantanasa/github-wiki-sidebar/wiki)

@@ -1,4 +1,4 @@
-2020.05.12
+Date : 2020.05.12
 
 Journal of Allergy and Clinical Immunology (April 2020)  
 Distinct associations of sputum and oral microbiota with atopic, immunologic, and clinical features in mild asthma  

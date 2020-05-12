@@ -26,7 +26,7 @@ Mean difference in relative abundance (mean sequence reads) of specific bacteria
 
 
 
-참고자료 Bioconductor[`Example using Negative Binomial in Microbiome Differential Abundance`]
+참고자료 Bioconductor, Example using Negative Binomial in Microbiome Differential Abundance
 (https://www.bioconductor.org/packages/release/bioc/vignettes/phyloseq/inst/doc/phyloseq-mixture-models.html)
 
 [`Phyloseq`]() -> [`DESeq2`](https://github.com/bacslave/bacwiki/wiki/library_DESeq2/) 로 자료를 변환하여 DEG처럼 log2FC를 이용한 마이크로바이옴 OTUs를 계산
@@ -57,7 +57,7 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
 
 BiocManager::install("Biostrings")
 ```
-phyloseq 불러오기 2 
+phyloseq 불러오기 2  
 `library("phyloseq"); packageVersion("phyloseq")`    
 ```
 > library("phyloseq"); packageVersion("phyloseq")
@@ -66,3 +66,20 @@ Error: package or namespace load failed for ‘phyloseq’ in loadNamespace(j <-
 In addition: Warning message:
 패키지 ‘phyloseq’는 R 버전 3.5.2에서 작성되었습니다 
 ```
+
+rhdf5 설치   
+```
+if (!requireNamespace("BiocManager", quietly = TRUE))
+  install.packages("BiocManager")
+
+BiocManager::install("rhdf5")
+```
+phyloseq 불러오기 3  
+`library("phyloseq"); packageVersion("phyloseq")`    
+```
+> library("phyloseq"); packageVersion("phyloseq")
+Warning message:
+패키지 ‘phyloseq’는 R 버전 3.5.2에서 작성되었습니다 
+[1] ‘1.26.1’
+```
+

@@ -129,10 +129,38 @@ tax_table()   Taxonomy Table:    [ 2505 taxa by 7 taxonomic ranks ]
  [8] Healthy Healthy Healthy
 Levels: Healthy None Tumor
 ```
-```
 
 ***
+
 ### DESeq2 불러오기
 ```
+BiocManager::install("DESeq2")
 library("DESeq2"); packageVersion("DESeq2")
+kostic <- subset_samples(kostic, DIAGNOSIS != "None")
+kostic <- prune_samples(sample_sums(kostic) > 500, kostic)
+kostic
+```
+```
+> kostic
+phyloseq-class experiment-level object
+otu_table()   OTU Table:         [ 2505 taxa and 177 samples ]
+sample_data() Sample Data:       [ 177 samples by 71 sample variables ]
+tax_table()   Taxonomy Table:    [ 2505 taxa by 7 taxonomic ranks ]
+```
+```
+diagdds = phyloseq_to_deseq2(kostic, ~ DIAGNOSIS)
+```
+에서 계속 에러가 나서, 결국  R studio의  R version을 4.0으로 올리고, 처음부터 모든 작업을 반복함
+
+
+***
+```
+diagdds = phyloseq_to_deseq2(kostic, ~ DIAGNOSIS)
+```
+```
+Loading required namespace: DESeq2
+converting counts to integer mode
+Warning message:
+In DESeqDataSet(se, design = design, ignoreRank) :
+  some variables in design formula are characters, converting to factors
 ```
